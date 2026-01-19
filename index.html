@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Jakbyś zaczął już czytać to szybciej byś skończył</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <h1>Stiv kalkulejtor</h1>
+                <p style="color: var(--text-muted)">
+                    Sprawdź, ile czasu poświęcisz na lekturę
+                </p>
+            </header>
+
+            <div class="test-banner">
+                <span>Nie znasz swojego tempa czytania?</span>
+                <a href="https://speedreadr.com/pl/" target="_blank"
+                    >Zrób darmowy test →</a
+                >
+            </div>
+
+            <div class="settings-grid">
+                <label style="font-weight: 600">Twoje tempo (słowa/min):</label>
+                <div class="wpm-input-wrapper">
+                    <input
+                        type="number"
+                        id="speed"
+                        value="200"
+                        min="10"
+                        oninput="calculate()"
+                    />
+                    <span style="color: #9ca3af">WPM</span>
+                </div>
+            </div>
+
+            <textarea
+                id="textInput"
+                placeholder="Wklej tutaj swój tekst lub zacznij pisać..."
+                oninput="calculate()"
+            ></textarea>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-label">Liczba słów</div>
+                    <div id="wordCount" class="stat-value">0</div>
+                </div>
+                <div
+                    class="stat-card"
+                    style="
+                        background: linear-gradient(
+                            to bottom right,
+                            #ffffff,
+                            #f5f3ff
+                        );
+                    "
+                >
+                    <div class="stat-label">Czas czytania</div>
+                    <div id="timeResult" class="stat-value">0 min 0 sek</div>
+                </div>
+            </div>
+        </div>
+
+        <script src="script.js"></script>
+    </body>
+</html>
